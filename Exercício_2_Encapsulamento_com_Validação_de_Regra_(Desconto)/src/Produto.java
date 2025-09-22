@@ -1,0 +1,64 @@
+
+import DescontoInvalidoException.DescontoInvalidoException;
+
+public class Produto {
+
+    private String nome;
+    private double preco;
+    private int quantidadeEmEstoque;
+
+    public Produto(String nome, double preco, int quantidadeEmEstoque) {
+        setNome(nome);
+        setPreco(preco);
+        setQuantidadeEmEstoque(quantidadeEmEstoque);
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public double getPreco() {
+        return preco;
+    }
+
+    public int getQuantidadeEmEstoque() {
+        return quantidadeEmEstoque;
+    }
+
+    public void setNome(String nome) {
+        if (nome == null || nome.trim().isEmpty()) {
+            throw new IllegalArgumentException
+        ("O nome do produto nao pode ser nulo ou vazio.");
+        }
+        this.nome = nome;
+    }
+
+    public void setPreco(double preco) {
+        if (preco < 0) {
+            throw new IllegalArgumentException
+        ("O preço do produto nao pode ser negativo.");
+        }
+        this.preco = preco;
+    }
+
+    public void setQuantidadeEmEstoque(int quantidadeEmEstoque) {
+        if (quantidadeEmEstoque < 0) {
+            throw new IllegalArgumentException
+        ("A quantidade em estoque nao pode ser negativa.");
+        }
+        this.quantidadeEmEstoque = quantidadeEmEstoque;
+    }
+
+    // Novo método para aplicar desconto
+    public void aplicarDesconto(double porcentagem) throws DescontoInvalidoException {
+        // Valida a porcentagem de desconto
+        if (porcentagem < 0 || porcentagem > 50) {
+            throw new DescontoInvalidoException
+        ("A porcentagem de desconto deve estar entre 0 e 50 (inclusive).");
+        }
+        
+        // Aplica o desconto
+        double valorDoDesconto = this.preco * (porcentagem / 100);
+        this.preco -= valorDoDesconto;
+    }
+}
